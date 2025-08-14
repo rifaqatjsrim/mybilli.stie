@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Oyii Merii Billi</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, "Noto Sans", Arial, "Helvetica Neue", sans-serif;
+      color: #1a1a1a;
+      overflow: hidden;
+    }
+    .bg {
+      position: fixed;
+      inset: 0;
+      background: #ffd1dc url("bg.jpg") center/cover no-repeat;
+      filter: saturate(1.05);
+      z-index: -1;
+    }
+    .phone {
+      height: 100vh;
+      width: 100vw;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(255,255,255,0.75);
+      backdrop-filter: blur(8px);
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      padding: 22px 18px 20px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.6);
+    }
+    .cat-wrap { display: grid; place-items: center; margin-top: 4px; margin-bottom: 14px; }
+    .cat {
+      width: clamp(180px, 70vw, 280px);
+      aspect-ratio: 1 / 1; object-fit: cover;
+      border-radius: 22px; box-shadow: 0 8px 22px rgba(0,0,0,0.18);
+      border: 3px solid #fff; background: #fff;
+    }
+    h1 { font-size: clamp(20px, 4.7vw, 26px); line-height: 1.2; margin-bottom: 10px; }
+    p.tag { font-size: clamp(13px, 3.6vw, 15px); opacity: 0.9; margin-bottom: 14px; }
+
+    .actions { display: grid; gap: 10px; margin-top: 8px; }
+    .btn {
+      appearance: none; border: none; border-radius: 14px;
+      padding: 14px 16px; font-size: 16px; font-weight: 600;
+      cursor: pointer; width: 100%;
+      transition: transform .06s ease, box-shadow .15s ease, background .2s ease;
+    }
+    .btn:active { transform: translateY(1px) scale(0.995); }
+    .btn-primary {
+      background: linear-gradient(180deg, #ff6b9f, #ff477e); color: #fff;
+      box-shadow: 0 6px 16px rgba(255, 71, 126, 0.4);
+    }
+    .btn-primary:hover { box-shadow: 0 8px 20px rgba(255, 71, 126, 0.5); }
+    .btn-ghost {
+      background: rgba(255,255,255,0.9); color: #ff2e6a;
+      border: 1px solid rgba(255, 99, 133, 0.35);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+    }
+    .btn-ghost:hover { background: #fff; }
+
+    .note { font-size: 12px; opacity: 0.7; margin-top: 8px; }
+
+    /* Shake animation for "does nothing" buttons */
+    @keyframes shake {
+      10%, 90% { transform: translateX(-1px); }
+      20%, 80% { transform: translateX(2px); }
+      30%, 50%, 70% { transform: translateX(-4px); }
+      40%, 60% { transform: translateX(4px); }
+    }
+    .shake {
+      animation: shake 0.45s cubic-bezier(.36,.07,.19,.97) both;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+
+  <main class="phone">
+    <section class="card" id="card" role="dialog" aria-label="Billi Card">
+      <div class="cat-wrap">
+        <img src="https://i.pinimg.com/736x/03/11/83/031183f5a7517a81aa4c781bc7deb010.jpg" alt="cute cat" class="cat" />
+      </div>
+
+      <h1 id="title">oyiii merii billiwww 🐾</h1>
+      <p class="tag" id="tagline">👇 hehehehe , cutie</p>
+
+      <div class="actions" id="actions">
+        <button class="btn btn-primary" onclick="step1Yes()">Kya h?</button>
+        <button class="btn btn-ghost" onclick="step1No()">Hum nhi hai billi, huh</button>
+      </div>
+
+      <div class="note">— made for meri lugai 💗</div>
+    </section>
+  </main>
+
+  <script>
+    // helper: make a button do a cute shake and do nothing
+    function shakeThis(btn) {
+      btn.classList.remove('shake');
+      // reflow to restart animation
+      void btn.offsetWidth;
+      btn.classList.add('shake');
+      return false;
+    }
+
+    // Path A: "Kya h?"
+    function step1Yes() {
+      document.getElementById("title").innerText = "Mereko toh pta hi tha tm meri billi h 🥰";
+      document.getElementById("tagline").innerText = "love you meri billi 💗";
+      document.getElementById("actions").innerHTML = `
+        <button class="btn btn-ghost" onclick="cheatingReply()">Yeh toh cheating hai 🙄</button>
+      `;
+    }
+
+    // After "Yeh toh cheating hai 🙄"
+    function cheatingReply() {
+      document.getElementById("title").innerText = "Nhi toh kha cheating hai 😜";
+      document.getElementById("tagline").innerText = "";
+      document.getElementById("actions").innerHTML = `
+        <button class="btn btn-primary" onclick="tryAgain()" style="margin-top:4px;">Accha ek or baar try karle</button>
+      `;
+    }
+
+    // Try again → same type of question with special options
+    function tryAgain() {
+      document.getElementById("title").innerText = "Acchhaa... ap meri billi nhi ho? 😔";
+      document.getElementById("tagline").innerText = "Ab sach sach bolo 😼";
+      document.getElementById("actions").innerHTML = `
+        <button class="btn btn-ghost" onclick="return shakeThis(this)">Haan hai 😍</button>
+        <button class="btn btn-primary" onclick="finalPatni()">Nhi hum apki patni h 😍</button>
+      `;
+    }
+
+    function finalPatni() {
+      document.getElementById("title").innerText = "huh yeh wala hi option dhund rhi thi na sab pta h mereko 👀";
+      document.getElementById("tagline").innerText = "";
+      document.getElementById("actions").innerHTML = "";
+    }
+
+    // Path B: "Hum nhi hai billi, huh"
+    function step1No() {
+      document.getElementById("title").innerText = "Acchhaa... ap meri billi nhi ho? 😔";
+      document.getElementById("tagline").innerText = "Ab sach sach bolo 😼";
+      document.getElementById("actions").innerHTML = `
+        <button class="btn btn-ghost" onclick="return shakeThis(this)">Nhi</button>
+        <button class="btn btn-primary" onclick="step1Yes()">Haan hai 😍</button>
+      `;
+    }
+  </script>
+</body>
+</html>
